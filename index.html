@@ -1,609 +1,203 @@
 <!doctype html>
-
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thomas Graham</title>
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png" />
+<link rel="manifest" href="/img/favicon/site.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#050506; --fg:#ededf2; --muted:#7b7b88; --line:rgba(255,255,255,.08);
+  --accent:#a78bfa; --dim:#2b2b35;
+  --font:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--font);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#0b0714}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:10;padding:20px 0;pointer-events:none}
+nav .wrap{display:flex;justify-content:flex-end;gap:26px}
+nav a{pointer-events:auto;color:var(--muted);font-size:.92rem;transition:color .2s}
+nav a:hover{color:var(--fg)}
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+/* hero */
+.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden}
+#f{position:absolute;inset:0;z-index:0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:64px;pointer-events:none}
+.hero h1{font-size:clamp(4.2rem,15.5vw,12.5rem);font-weight:800;line-height:.84;letter-spacing:-.055em;font-variation-settings:"opsz" 96}
+.contact{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;color:var(--muted);pointer-events:auto}
+.contact a{transition:color .2s}
+.contact a:hover{color:var(--accent)}
 
-  <title>Thomas Graham</title>
+/* sections */
+.sec{display:grid;grid-template-columns:190px minmax(0,1fr);gap:40px;padding:64px 0;border-top:1px solid var(--line)}
+.sec>header{position:sticky;top:84px;align-self:start}
+.sec h2{font-size:1.9rem;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.sec header p{margin-top:6px;color:var(--muted);font-size:.9rem}
+.intro{max-width:34rem;margin:0 0 52px;color:var(--muted);font-size:1.05rem}
+.intro i{font-style:normal;color:var(--accent)}
 
-  <link rel="stylesheet" href="/styles/stylesheet.min.css" />
+/* link rows */
+.r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 24px;align-items:baseline;padding:15px 0 15px 22px;border-bottom:1px solid var(--line)}
+.r::before{content:"";position:absolute;left:2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--dim);transition:background .2s,transform .2s}
+.r.p::before{background:var(--accent)}
+.r b{font-weight:500;font-size:1.04rem;letter-spacing:-.01em;transition:color .2s}
+.r span{color:var(--muted);font-size:.92rem}
+.r:hover::before{background:var(--accent);transform:scale(1.5)}
+.r:hover b{color:#fff}
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/../img/favicon/apple-touch-icon.png" />
+/* plex */
+.plex p{max-width:36rem;color:var(--muted);margin-bottom:1.1em}
+.plex ol{list-style:none;margin:44px 0;padding:0;counter-reset:s;max-width:36rem}
+.plex li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+.plex li:last-child{border-bottom:1px solid var(--line)}
+.plex li::before{content:counter(s);font-size:2rem;font-weight:800;line-height:1;color:var(--dim);letter-spacing:-.04em}
+.plex li b{display:block;font-weight:500}
+.plex li span{color:var(--muted);font-size:.95rem}
+.plex a.l{color:var(--accent);border-bottom:1px solid rgba(167,139,250,.35);transition:border-color .2s}
+.plex a.l:hover{border-color:var(--accent)}
+.plex .req{margin:0}
 
-  <link rel="icon" type="image/png" sizes="32x32" href="/../img/favicon/favicon-32x32.png" />
+footer{height:90px}
 
-  <link rel="icon" type="image/png" sizes="16x16" href="/../img/favicon/favicon-16x16.png" />
-
-  <link rel="manifest" href="/../img/favicon/site.webmanifest" />
-
-  <style>
-    :root {
-      --page-max: 980px;
-      --border: rgba(255, 255, 255, 0.1);
-      --muted: #8b949e;
-      --soft: rgba(255, 255, 255, 0.035);
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 80px;
-    }
-
-    body {
-      background: #0d0f12 !important;
-      color: #f2f3f5;
-      font-family:
-        Inter,
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-      letter-spacing: -0.01em;
-    }
-
-    .container {
-      max-width: var(--page-max);
-    }
-
-    .navbar {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .navbar-nav .nav-link {
-      color: #8f969f !important;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.55rem 0.8rem;
-      transition: color 0.2s ease;
-    }
-
-    .navbar-nav .nav-link:hover,
-    .navbar-nav .nav-link.active {
-      color: #fff !important;
-    }
-
-    .hero {
-      min-height: 560px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero-inner {
-      width: 100%;
-      padding: 90px 0 120px;
-    }
-
-    .eyebrow,
-    .section-kicker {
-      color: #737b85;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      line-height: 1;
-    }
-
-    .hero h1 {
-      margin: 18px 0 14px;
-      font-size: clamp(3.5rem, 10vw, 7.5rem);
-      font-weight: 900;
-      letter-spacing: -0.075em;
-      line-height: 0.9;
-    }
-
-    .hero-role {
-      margin: 0;
-      color: #a2a8b0;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      font-weight: 500;
-    }
-
-    .hero-meta {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 24px;
-      color: #666e78;
-      font-size: 0.85rem;
-    }
-
-    .hero-meta a {
-      color: #8e969f;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .hero-meta a:hover {
-      color: #fff;
-    }
-
-    .knowledge-section {
-      padding-bottom: 100px;
-    }
-
-    .page-header {
-      padding: 0 0 42px;
-      margin-bottom: 0;
-    }
-
-    .page-header h2 {
-      margin: 13px 0 8px;
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 850;
-      letter-spacing: -0.055em;
-    }
-
-    .category {
-      margin-bottom: 48px;
-    }
-
-    .category-title {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .category-title::after {
-      content: "";
-      height: 1px;
-      flex: 1;
-      background: var(--border);
-    }
-
-    .resource-list {
-      display: grid;
-      gap: 1px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .resource {
-      display: grid;
-      grid-template-columns: minmax(210px, 1fr) minmax(0, 2fr) 24px;
-      align-items: center;
-      gap: 20px;
-      min-height: 58px;
-      padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.018);
-      color: inherit;
-      text-decoration: none;
-      transition:
-        background 0.15s ease,
-        padding 0.15s ease;
-    }
-
-    .resource:hover {
-      background: var(--soft);
-      color: #fff;
-      padding-left: 22px;
-    }
-
-    .resource-name {
-      font-weight: 700;
-      color: #f1f2f4;
-    }
-
-    .resource-url {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .resource-arrow {
-      color: #666e78;
-      font-size: 1.1rem;
-      text-align: right;
-      transition:
-        transform 0.15s ease,
-        color 0.15s ease;
-    }
-
-    .resource:hover .resource-arrow {
-      color: #fff;
-      transform: translateX(3px);
-    }
-
-    .plex-card {
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 0.75rem;
-      background: rgba(255, 255, 255, 0.025);
-    }
-
-    .plex-card a {
-      color: #6ea8fe;
-    }
-
-    .plex-card a:hover {
-      color: #9ec5fe;
-    }
-
-    .plex-step {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      margin-bottom: 1rem;
-    }
-    
-    .step-number {
-      min-width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #0d6efd;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    @media (max-width: 767.98px) {
-      .hero {
-        min-height: 470px;
-      }
-
-      .hero-inner {
-        padding: 70px 0 90px;
-      }
-
-      .resource {
-        grid-template-columns: 1fr 24px;
-        gap: 8px;
-      }
-
-      .resource-url {
-        grid-column: 1;
-        font-size: 0.8rem;
-      }
-
-      .resource-arrow {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-      }
-    }
-  </style>
+@media (max-width:760px){
+  .sec{grid-template-columns:1fr;gap:26px;padding:48px 0}
+  .sec>header{position:static}
+  .r{grid-template-columns:1fr}
+  nav .wrap{justify-content:flex-start;gap:20px}
+}
+</style>
 </head>
+<body>
 
-<body class="bg-dark text-light">
-  <!-- Hero -->
-  <main id="top">
-    <section class="hero container">
-      <div class="hero-inner text-center">
-        <h1>THOMAS GRAHAM</h1>
-        <div class="hero-meta">
-          <a href="#">removed</a>
-          <span aria-hidden="true">/</span>
-          <a href="mailto:thomas.graham18@outlook.com">thomas.graham18@outlook.com</a>
-        </div>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#content">Content</a><a href="#tools">Tools</a><a href="#games">Games</a><a href="#plex">Plex</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero" id="top">
+    <canvas id="f" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Thomas<br />Graham</h1>
+      <div class="contact">
+        <a href="#">removed</a>
+        <a href="mailto:thomas.graham18@outlook.com">thomas.graham18@outlook.com</a>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <!-- Knowledge -->
-  <section id="knowledge" class="knowledge-section container">
-    <header class="page-header">
-      <div class="section-kicker">KNOWLEDGE</div>
-      <h2>Useful stuff.</h2>
-      <p class="text-secondary mb-0">
-        A collection of useful resources, tools, and services.
-      </p>
-    </header>
+  <div class="wrap">
 
-    <section class="category">
-      <div class="category-title">
-        <span>Content</span>
-      </div>
-
-      <div class="resource-list">
-        <a href="https://fmhy.net" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">⭐ Free Media Heck Yeah</span>
-          <span class="resource-url">Ultimate guide to piracy</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://www.reddit.com/r/Piracy/wiki/megathread/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">r/Piracy Megathread</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://dabmusic.xyz/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">DAB Music</span>
-          <span class="resource-url">Lossless music direct download and stream</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://streamed.pk/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Streamed</span>
-          <span class="resource-url">Premium sports streams</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://a.111477.xyz/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">a111147</span>
-          <span class="resource-url">TV & Movies direct download</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://ext.to/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">EXT</span>
-          <span class="resource-url">TV & movies download aggregator</span>
-          <span class="resource-arrow">→</span>
-        </a>
+    <section class="sec" id="content">
+      <header><h2>Content</h2><p>6 links</p></header>
+      <div>
+        <p class="intro">Useful stuff: resources, tools and services I keep coming back to. <i>Purple dots</i> are my favourites.</p>
+        <a class="r p" href="https://fmhy.net" target="_blank" rel="noopener"><b>Free Media Heck Yeah</b><span>Ultimate guide to piracy</span></a>
+        <a class="r" href="https://www.reddit.com/r/Piracy/wiki/megathread/" target="_blank" rel="noopener"><b>r/Piracy Megathread</b><span></span></a>
+        <a class="r" href="https://dabmusic.xyz/" target="_blank" rel="noopener"><b>DAB Music</b><span>Lossless music direct download and stream</span></a>
+        <a class="r" href="https://streamed.pk/" target="_blank" rel="noopener"><b>Streamed</b><span>Premium sports streams</span></a>
+        <a class="r" href="https://a.111477.xyz/" target="_blank" rel="noopener"><b>a111147</b><span>TV &amp; movies direct download</span></a>
+        <a class="r" href="https://ext.to/" target="_blank" rel="noopener"><b>EXT</b><span>TV &amp; movies download aggregator</span></a>
       </div>
     </section>
 
-    <!-- Tools -->
-
-    <section class="category">
-      <div class="category-title">
-        <span>Tools</span>
-      </div>
-
-      <div class="resource-list">
-        <a href="https\://github.com/ChrisTitusTech/winutil" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">⭐ Chris Titus Tech WinUtil</span>
-
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/Blur009/Blur-AutoClicker" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Blur AutoClicker</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/File-New-Project/EarTrumpet" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">EarTrumpet</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/Rem0o/FanControl.Releases" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">FanControl</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/res2k/HDRTray" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">HDRTray</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/JonasNilson/idle_master_extended" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Idle Master Extended</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/mtkennerly/ludusavi" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Ludusavi</span>
-          <span class="resource-url">Game save backup</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://mullvad.net/en" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Mullvad VPN</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/massgravel/Microsoft-Activation-Scripts" target="_blank" rel="noopener"
-          class="resource">
-          <span class="resource-name">⭐ Microsoft Activation Scripts</span>
-          <span class="resource-url">Active Windows and Office for free</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/Soundux/Soundux" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Soundux</span>
-          <span class="resource-url">Soundboard</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/gibbed/SteamAchievementManager" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Steam Achievement Manager</span>
-          <span class="resource-url">Unlock any and all steam achievments</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://vencord.dev/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Vencord</span>
-          <span class="resource-url">Custom Discord client with themes and plugins</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://windhawk.net/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">⭐ Windhawk</span>
-          <span class="resource-url">Windows customization</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://diskanalyzer.com/download" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">WizTree</span>
-          <span class="resource-url">Disk analyzer</span>
-          <span class="resource-arrow">→</span>
-        </a>
+    <section class="sec" id="tools">
+      <header><h2>Tools</h2><p>14 links</p></header>
+      <div>
+        <a class="r p" href="https://github.com/ChrisTitusTech/winutil" target="_blank" rel="noopener"><b>Chris Titus Tech WinUtil</b><span></span></a>
+        <a class="r" href="https://github.com/Blur009/Blur-AutoClicker" target="_blank" rel="noopener"><b>Blur AutoClicker</b><span></span></a>
+        <a class="r" href="https://github.com/File-New-Project/EarTrumpet" target="_blank" rel="noopener"><b>EarTrumpet</b><span></span></a>
+        <a class="r" href="https://github.com/Rem0o/FanControl.Releases" target="_blank" rel="noopener"><b>FanControl</b><span></span></a>
+        <a class="r" href="https://github.com/res2k/HDRTray" target="_blank" rel="noopener"><b>HDRTray</b><span></span></a>
+        <a class="r" href="https://github.com/JonasNilson/idle_master_extended" target="_blank" rel="noopener"><b>Idle Master Extended</b><span></span></a>
+        <a class="r" href="https://github.com/mtkennerly/ludusavi" target="_blank" rel="noopener"><b>Ludusavi</b><span>Game save backup</span></a>
+        <a class="r" href="https://mullvad.net/en" target="_blank" rel="noopener"><b>Mullvad VPN</b><span></span></a>
+        <a class="r p" href="https://github.com/massgravel/Microsoft-Activation-Scripts" target="_blank" rel="noopener"><b>Microsoft Activation Scripts</b><span>Activate Windows and Office for free</span></a>
+        <a class="r" href="https://github.com/Soundux/Soundux" target="_blank" rel="noopener"><b>Soundux</b><span>Soundboard</span></a>
+        <a class="r" href="https://github.com/gibbed/SteamAchievementManager" target="_blank" rel="noopener"><b>Steam Achievement Manager</b><span>Unlock any and all Steam achievements</span></a>
+        <a class="r" href="https://vencord.dev/" target="_blank" rel="noopener"><b>Vencord</b><span>Custom Discord client with themes and plugins</span></a>
+        <a class="r p" href="https://windhawk.net/" target="_blank" rel="noopener"><b>Windhawk</b><span>Windows customization</span></a>
+        <a class="r" href="https://diskanalyzer.com/download" target="_blank" rel="noopener"><b>WizTree</b><span>Disk analyzer</span></a>
       </div>
     </section>
 
-    <!-- Games -->
-
-    <section class="category">
-      <div class="category-title">
-        <span>Games</span>
-      </div>
-
-      <div class="resource-list">
-        <a href="https://cs.rin.ru/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">⭐CS.RIN.RU</span>
-          <span class="resource-url">Gaming torrents and cracks</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/FroggMaster/CreamInstaller" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">CreamInstaller</span>
-          <span class="resource-url">Unlock Steam DLC for free</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://kemono.cr/posts?tag=assetto+corsa" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Assetto Corsa Paid Mods</span>
-          <span class="resource-url">Paid mods for free</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/Nuclearistt/TEKLauncher" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">TEK Launcher</span>
-          <span class="resource-url">ARK SA & SE Launcher, download & crack</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://www.nexusmods.com/borderlands2/mods/50" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Borderlands 2 Unofficial Community Patch</span>
-          <span class="resource-url">Borderlands 2</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/ZakisM/bl3_save_edit" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">BL3 Save Editor</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://www.allkeyshop.com/blog/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">AllKeyShop</span>
-          <span class="resource-url">Game key shop aggregator</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://playnite.link/" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Playnite</span>
-          <span class="resource-url">Game Launcher</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://steamcommunity.com/workshop/filedetails/?id=3072542743" target="_blank" rel="noopener"
-          class="resource">
-          <span class="resource-name">Terraria Mod List</span>
-          <span class="resource-url">Personal Terraria mod list</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/HamzaYslmn/Forza-Horizon-DualSense-Python" target="_blank" rel="noopener"
-          class="resource">
-          <span class="resource-name">Forza Horizon DualSense Compat</span>
-          <span class="resource-url">PS5 FH controller support</span>
-          <span class="resource-arrow">→</span>
-        </a>
-
-        <a href="https://github.com/rainmakerv3/BB_Launcher" target="_blank" rel="noopener" class="resource">
-          <span class="resource-name">Bloodborne on PC</span>
-          <span class="resource-url"></span>
-          <span class="resource-arrow">→</span>
-        </a>
+    <section class="sec" id="games">
+      <header><h2>Games</h2><p>11 links</p></header>
+      <div>
+        <a class="r p" href="https://cs.rin.ru/" target="_blank" rel="noopener"><b>CS.RIN.RU</b><span>Gaming torrents and cracks</span></a>
+        <a class="r" href="https://github.com/FroggMaster/CreamInstaller" target="_blank" rel="noopener"><b>CreamInstaller</b><span>Unlock Steam DLC for free</span></a>
+        <a class="r" href="https://kemono.cr/posts?tag=assetto+corsa" target="_blank" rel="noopener"><b>Assetto Corsa Paid Mods</b><span>Paid mods for free</span></a>
+        <a class="r" href="https://github.com/Nuclearistt/TEKLauncher" target="_blank" rel="noopener"><b>TEK Launcher</b><span>ARK SA &amp; SE launcher, download &amp; crack</span></a>
+        <a class="r" href="https://www.nexusmods.com/borderlands2/mods/50" target="_blank" rel="noopener"><b>Borderlands 2 Unofficial Community Patch</b><span>Borderlands 2</span></a>
+        <a class="r" href="https://github.com/ZakisM/bl3_save_edit" target="_blank" rel="noopener"><b>BL3 Save Editor</b><span></span></a>
+        <a class="r" href="https://www.allkeyshop.com/blog/" target="_blank" rel="noopener"><b>AllKeyShop</b><span>Game key shop aggregator</span></a>
+        <a class="r" href="https://playnite.link/" target="_blank" rel="noopener"><b>Playnite</b><span>Game launcher</span></a>
+        <a class="r" href="https://steamcommunity.com/workshop/filedetails/?id=3072542743" target="_blank" rel="noopener"><b>Terraria Mod List</b><span>Personal Terraria mod list</span></a>
+        <a class="r" href="https://github.com/HamzaYslmn/Forza-Horizon-DualSense-Python" target="_blank" rel="noopener"><b>Forza Horizon DualSense Compat</b><span>PS5 Forza Horizon controller support</span></a>
+        <a class="r" href="https://github.com/rainmakerv3/BB_Launcher" target="_blank" rel="noopener"><b>Bloodborne on PC</b><span></span></a>
       </div>
     </section>
 
-    <!-- Plex -->
+    <section class="sec plex" id="plex">
+      <header><h2>Plex</h2><p>Personal library</p></header>
+      <div>
+        <p>I'm hosting my own Plex instance. Think of it as a personal Netflix that I run and add content to, and you can stream it from nearly any device with the Plex app: phone, desktop, smart TV, console and more.</p>
+        <p>Content is added in the highest quality available, and it's also available to download for offline use.</p>
 
-    <!-- Plex -->
-    <section class="category">
+        <ol>
+          <li><div><b>Create a Plex account</b><span>Sign up for a free account at <a class="l" href="https://www.plex.tv/en-ca/sign-up/" target="_blank" rel="noopener">Plex</a>.</span></div></li>
+          <li><div><b>Send me your username or email</b><span>DM me your Plex username or email and mention Plex.</span></div></li>
+          <li><div><b>Start watching</b><span>I'll add you to the library and you'll have access to the available content.</span></div></li>
+        </ol>
 
-      <div class="category-title">
-        <span>Plex</span>
-      </div>
-
-      <div class="plex-card p-4 p-md-5">
-
-        <h3 class="fw-semibold mb-3">
-          Personal Plex Library
-        </h3>
-
-        <p class="text-secondary">
-          I am currently hosting my own Plex instance. Essentially, this is my own
-          personal “Netflix” that I host and add content to, which you can stream
-          from pretty much any device using the Plex app: phone, desktop, smart TV, console, etc.
-        </p>
-
-        <p class="text-secondary">
-          Content is added in the highest quality available and is also available
-          for download for offline use.
-        </p>
-
-        <hr class="border-secondary my-4">
-
-        <h5 class="fw-semibold mb-4">
-          Getting access
-        </h5>
-
-        <div class="plex-step">
-          <div class="step-number">1</div>
-
-          <div>
-            <strong>Create a Plex account</strong>
-            <div class="text-secondary">
-              Sign up for a free account at
-              <a href="https://www.plex.tv/en-ca/sign-up/" target="_blank" rel="noopener">
-                Plex
-              </a>.
-            </div>
-          </div>
-        </div>
-
-        <div class="plex-step">
-          <div class="step-number">2</div>
-
-          <div>
-            <strong>Send me your username or email</strong>
-            <div class="text-secondary">
-              DM me your Plex username or email and mention Plex.
-            </div>
-          </div>
-        </div>
-
-        <div class="plex-step">
-          <div class="step-number">3</div>
-
-          <div>
-            <strong>Start watching</strong>
-            <div class="text-secondary">
-              I'll add you to the library and you'll have access to the available content.
-            </div>
-          </div>
-        </div>
-
-        <hr class="border-secondary my-4">
-
-        <p class="mb-0 text-secondary">
-          Looking for something that isn't currently available?
-          <a href="https://plexrequests.thomasg.ca" target="_blank" rel="noopener">Submit a request</a>
-          and I'll approve it if it can be fulfilled.
-        </p>
-
+        <p class="req">Looking for something that isn't there? <a class="l" href="https://plexrequests.thomasg.ca" target="_blank" rel="noopener">Submit a request</a> and I'll approve it if it can be fulfilled.</p>
       </div>
     </section>
-    <!-- /.knowledge-section -->
 
-    <script src="https\://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
-      crossorigin="anonymous"></script>
+  </div>
+</main>
+<footer></footer>
+
+<script>
+(function(){
+  var c=document.getElementById('f'),x=c.getContext('2d'),h=document.getElementById('top');
+  var D=window.devicePixelRatio||1,S=26,W,H,px=-999,py=-999,tx=-999,ty=-999,t0=performance.now();
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=h.clientWidth;H=h.clientHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0);if(still)draw(t0+5000)}
+  function draw(now){
+    if(tx>-900){if(px<-900){px=tx;py=ty}px+=(tx-px)*.14;py+=(ty-py)*.14}else{px=py=-999}
+    var el=now-t0,sweep=(el/2200)*(W+400)-200,sweeping=el<2600;
+    x.clearRect(0,0,W,H);
+    for(var gx=S/2;gx<W;gx+=S){
+      for(var gy=S/2;gy<H;gy+=S){
+        var dx=gx-px,dy=gy-py,near=Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/170);
+        var sw=sweeping?Math.max(0,1-Math.abs(gx-sweep)/140):0;
+        var a=Math.min(1,near*near*1.1+sw*.7);
+        x.fillStyle='rgba(255,255,255,.085)';
+        x.beginPath();x.arc(gx,gy,1,0,6.283);x.fill();
+        if(a>.02){x.fillStyle='rgba(167,139,250,'+a.toFixed(3)+')';x.beginPath();x.arc(gx,gy,1+a*1.9,0,6.283);x.fill()}
+      }
+    }
+    if(!still)requestAnimationFrame(draw);
+  }
+  addEventListener('resize',size);
+  h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top});
+  h.addEventListener('pointerleave',function(){tx=ty=-999});
+  size();if(!still)requestAnimationFrame(draw);
+})();
+</script>
 </body>
-
 </html>
