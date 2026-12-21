@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Thomas Graham</title>
-<meta name="description" content="Thomas Graham: useful content, tools, games and a personal Plex library." />
-<meta name="theme-color" content="#050506" />
+<meta name="description" content="Thomas Graham: useful content, tools, games, Banada and a personal Plex library." />
+<meta name="theme-color" content="#070b1f" />
 <meta name="color-scheme" content="dark" />
 <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png" />
@@ -13,158 +13,122 @@
 <link rel="manifest" href="/img/favicon/site.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&display=swap" rel="stylesheet" />
-<script>document.documentElement.className='js'</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Yellowtail&display=swap" rel="stylesheet" />
 <style>
+/* "Line Igloo", the same look as /banada: neon outlines on a dark navy night,
+   coral only for the one thing to click on each screen. */
 :root{
-  --bg:#050506; --fg:#ededf2; --muted:#8a8a98; --line:rgba(255,255,255,.08);
-  --accent:#a78bfa; --pink:#f472b6; --cyan:#67e8f9; --dim:#2b2b35;
-  --grad:linear-gradient(100deg,var(--accent),var(--pink) 55%,var(--cyan));
-  --ease:cubic-bezier(.2,.7,.2,1);
-  --font:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ground:#070b1f; --cyan:#7ff0ff; --coral:#ff8a7a; --coral-glow:#ff6a5c;
+  --mint:#5ef2c2; --amber:#ffb36b; --violet:#b49cff;
+  --text:#dfe8ff; --warm:#fff3e0; --muted:#8a96c8; --line:rgba(138,150,200,.25);
+  --mono:"DM Mono",ui-monospace,Consolas,monospace;
+  --sans:"DM Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --script:"Yellowtail",cursive;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
-body{background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--accent);color:#0b0714}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--ground)}
+body{background:var(--ground);color:var(--text);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--cyan);color:var(--ground)}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.eyebrow{font:500 .78rem var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
+h1,h2{font-family:var(--script);font-weight:400;color:var(--warm);text-shadow:0 0 16px var(--coral-glow)}
 
-/* film grain */
-body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* scroll progress: a thin glowing cyan line */
+#bar{position:fixed;inset:0 0 auto;height:3px;z-index:30;background:var(--cyan);box-shadow:0 0 10px rgba(127,240,255,.8);transform:scaleX(0);transform-origin:0 50%}
 
-/* scroll progress */
-#bar{position:fixed;inset:0 0 auto;height:2px;z-index:30;background:var(--grad);transform:scaleX(0);transform-origin:0 50%}
-
-/* nav */
-nav{position:fixed;inset:14px 0 auto;z-index:20;display:flex;justify-content:center;pointer-events:none}
-nav div{pointer-events:auto;display:flex;gap:2px;padding:5px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(12,12,16,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
-  box-shadow:0 10px 40px -12px rgba(0,0,0,.8)}
-nav a{padding:6px 15px;border-radius:999px;color:var(--muted);font-size:.9rem;font-weight:500;transition:color .2s,background .3s}
-nav a:hover{color:var(--fg)}
-nav a.on{color:#fff;background:rgba(167,139,250,.2);box-shadow:inset 0 0 0 1px rgba(167,139,250,.35)}
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;background:rgba(7,11,31,.94);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;height:64px}
+.logo{font:400 1.9rem/1 var(--script);color:var(--warm);text-shadow:0 0 14px var(--coral-glow)}
+nav{display:flex;gap:4px}
+nav a{padding:8px 10px;font:500 .74rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a i{font-style:normal;color:rgba(127,240,255,.55);margin-right:6px}
+nav a:hover{color:var(--text)}
+nav a.on{color:var(--cyan);border-bottom-color:var(--cyan);text-shadow:0 0 10px rgba(127,240,255,.6)}
 
 /* hero */
-.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20%;z-index:0;filter:blur(70px);opacity:.55;
-  background:
-    radial-gradient(38% 42% at 22% 38%,rgba(167,139,250,.55),transparent 70%),
-    radial-gradient(30% 36% at 72% 26%,rgba(244,114,182,.38),transparent 70%),
-    radial-gradient(34% 40% at 62% 72%,rgba(103,232,249,.26),transparent 70%);
-  animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(5%,-4%,0) rotate(8deg) scale(1.12)}}
-#f{position:absolute;inset:0;z-index:1;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;z-index:1;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px;pointer-events:none}
-.hero h1{font-size:clamp(4.2rem,15.5vw,12.5rem);font-weight:800;line-height:.84;letter-spacing:-.055em;font-variation-settings:"opsz" 96}
-.hero h1 span{display:block;width:fit-content;padding:.06em .08em .04em 0;
-  background:linear-gradient(100deg,#fff 0 38%,#c4b5fd 46%,#f9a8d4 52%,#a5f3fc 57%,#fff 66%) 100% 0/280% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:rise 1s var(--ease) both,shine 7s 1.2s ease-in-out infinite}
-.hero h1 span+span{animation-delay:.12s,1.5s}
-@keyframes rise{from{opacity:0;transform:translateY(.35em) skewY(4deg);filter:blur(12px)}}
-@keyframes shine{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
-.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;pointer-events:auto;animation:rise 1s .3s var(--ease) both}
-.contact a{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:#c9c9d4;font-size:.95rem;
-  background:rgba(12,12,16,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  transition:color .2s,border-color .2s,transform .3s var(--ease),box-shadow .3s}
-.contact a:hover{color:#fff;border-color:rgba(167,139,250,.6);transform:translateY(-2px);box-shadow:0 8px 30px -8px rgba(167,139,250,.55)}
-
-/* ticker */
-.tick{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
-.tick div{display:flex;width:max-content;animation:slide 36s linear infinite}
-.tick span{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)}
-.tick i{font-style:normal;margin:0 26px;-webkit-text-stroke:0;background:var(--grad);-webkit-background-clip:text;background-clip:text}
-@keyframes slide{to{transform:translateX(-50%)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding:72px 0 64px}
+.hero h1{font-size:clamp(4rem,11vw,7.4rem);line-height:.95;margin:12px 0 18px}
+.hero h1 span{display:block}
+.hero h1 span+span{padding-left:.6em}
+.hero p.lead{font-size:1.12rem;max-width:30rem;margin-bottom:30px}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.contact a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid rgba(127,240,255,.45);color:var(--text);
+  font:500 .8rem var(--mono);letter-spacing:.06em;transition:box-shadow .2s,color .2s,border-color .2s}
+.contact a svg{width:16px;height:16px;color:var(--cyan)}
+.contact a:hover,.contact a:focus-visible{color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px rgba(127,240,255,.45),inset 0 0 14px rgba(127,240,255,.2)}
+.art svg{width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(127,240,255,.45))}
+.flicker{animation:flick 7s steps(1) infinite}
+@keyframes flick{0%,100%{opacity:1}91%{opacity:.55}92%{opacity:1}94%{opacity:.7}95%{opacity:1}}
 
 /* sections */
-main>.wrap{counter-reset:sec}
-.sec{counter-increment:sec;display:grid;grid-template-columns:190px minmax(0,1fr);gap:40px;padding:72px 0;border-top:1px solid var(--line)}
-.sec:first-child{border-top:0}
+.sec{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding:64px 0;border-top:1px solid var(--line)}
 .sec>header{position:sticky;top:96px;align-self:start}
-.sec>header::before{content:"0" counter(sec);display:block;margin-bottom:10px;font-size:.8rem;font-weight:500;letter-spacing:.14em;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
-.sec h2{font-size:2.3rem;font-weight:800;letter-spacing:-.04em;line-height:1}
-.sec header p{margin-top:8px;color:var(--muted);font-size:.9rem}
-.intro{max-width:34rem;margin:0 0 44px;color:var(--muted);font-size:1.05rem}
-.intro i{font-style:normal;color:var(--accent);white-space:nowrap}
-.intro i::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);vertical-align:.12em}
+.sec h2{font-size:3rem;line-height:1.05;margin:8px 0 10px}
+.sec header p.count{font:400 .74rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.intro{max-width:36rem;margin:0 0 26px;color:var(--text)}
+.tag{display:inline-block;padding:1px 7px;border:1px solid var(--mint);color:var(--mint);font:500 .68rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 0 8px rgba(94,242,194,.35),inset 0 0 6px rgba(94,242,194,.15);vertical-align:.1em;white-space:nowrap}
 
-/* link rows */
-.r{--mx:50%;--my:50%;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:4px 24px;align-items:baseline;
-  padding:16px 14px 16px 24px;border-bottom:1px solid var(--line);border-radius:10px;
-  transition:padding .35s var(--ease),border-color .3s,opacity .6s var(--ease),transform .6s var(--ease)}
-.r::before{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--dim);transition:background .2s,transform .3s var(--ease),box-shadow .3s}
-.r.p::before{background:var(--accent);box-shadow:0 0 0 0 rgba(167,139,250,.6);animation:pulse 2.6s ease-out infinite}
-@keyframes pulse{70%,100%{box-shadow:0 0 0 9px rgba(167,139,250,0)}}
-.r b{grid-column:1;font-weight:500;font-size:1.06rem;letter-spacing:-.01em;transition:color .2s}
-.r span{grid-column:2;color:var(--muted);font-size:.92rem;transition:color .2s}
-.r span:empty{display:none}
-.r::after{content:"\2197";grid-column:3;grid-row:1;color:var(--accent);font-size:1.05rem;line-height:1;opacity:0;transform:translate(-8px,8px);transition:opacity .25s,transform .35s var(--ease)}
-.r:hover,.r:focus-visible{padding-left:34px;border-color:transparent;
-  background:radial-gradient(320px circle at var(--mx) var(--my),rgba(167,139,250,.2),transparent 70%),linear-gradient(90deg,rgba(167,139,250,.09),rgba(244,114,182,.04) 60%,transparent)}
-.r:hover::before,.r:focus-visible::before{background:var(--accent);transform:translateX(10px) scale(1.5);box-shadow:0 0 12px var(--accent);animation:none}
-.r:hover b,.r:focus-visible b{color:#fff}
-.r:hover span,.r:focus-visible span{color:#b9b9c6}
-.r:hover::after,.r:focus-visible::after{opacity:1;transform:none}
+/* link rows: divider lines, a cyan line icon, name, note, tag */
+.list{border-top:1px solid var(--line)}
+.r{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1.15fr) 46px;gap:4px 18px;align-items:center;
+  padding:14px 10px 14px 6px;border-bottom:1px solid var(--line);transition:background .2s,box-shadow .2s}
+.r::before{content:"";width:14px;height:14px;grid-column:1;
+  background:var(--cyan);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;opacity:.75;
+  --ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 12 12 4M6 4h6v6'/%3E%3C/svg%3E")}
+.r b{grid-column:2;font-weight:500;font-size:1.02rem;color:var(--text);transition:color .2s}
+.r span{grid-column:3;color:var(--muted);font-size:.92rem}
+.r.p::after{content:"Fav";grid-column:4;padding:1px 7px;border:1px solid var(--mint);color:var(--mint);font:500 .68rem/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 0 8px rgba(94,242,194,.35),inset 0 0 6px rgba(94,242,194,.15)}
+.r:hover,.r:focus-visible{background:rgba(127,240,255,.05);box-shadow:inset 2px 0 0 var(--cyan),-6px 0 14px -6px rgba(127,240,255,.7)}
+.r:hover::before,.r:focus-visible::before{opacity:1}
+.r:hover b,.r:focus-visible b{color:var(--cyan)}
 
-/* plex */
-.plex p{max-width:36rem;color:var(--muted);margin-bottom:1.1em}
-.plex ol{list-style:none;margin:40px 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.plex li{counter-increment:s;position:relative;padding:22px 20px 24px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
-  transition:transform .4s var(--ease),border-color .3s,box-shadow .4s,opacity .6s var(--ease)}
-.plex li::before{content:"0" counter(s);display:block;margin-bottom:26px;font-size:3.2rem;font-weight:800;line-height:.9;letter-spacing:-.05em;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
-.plex li::after{content:"";position:absolute;inset:-40% -30% auto auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(167,139,250,.22),transparent 70%);opacity:0;transition:opacity .4s}
-.plex li:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.45);box-shadow:0 18px 50px -20px rgba(167,139,250,.5)}
-.plex li:hover::after{opacity:1}
-.plex li b{display:block;font-weight:500;line-height:1.3;margin-bottom:6px}
-.plex li span{color:var(--muted);font-size:.93rem;line-height:1.5;display:block}
-.plex a.l{color:var(--accent);background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 1px no-repeat;transition:background-size .3s var(--ease),color .2s}
-.plex a.l:hover{color:#fff;background-size:100% 100%;border-radius:3px}
-/* banada: the plex layout in Banada's neon igloo colours */
-.banada{--igloo:#7ff0ff;--door:#ff8a7a}
-.banada header p{color:var(--igloo)}
-.banada li::before{background:none;-webkit-text-fill-color:currentColor;color:var(--igloo);text-shadow:0 0 14px rgba(127,240,255,.55)}
-.banada li:hover{border-color:rgba(127,240,255,.45);box-shadow:0 18px 50px -20px rgba(127,240,255,.45)}
-.banada li::after{background:radial-gradient(rgba(127,240,255,.18),transparent 70%)}
-.banada a.l{color:var(--door);background-image:linear-gradient(var(--door),var(--door))}
-.banada a.l:hover{color:#070b1f}
-.banada .get{display:inline-block;margin-top:4px;padding:14px 26px;border:2px solid var(--door);color:var(--door);font-weight:500;letter-spacing:.02em;
-  box-shadow:0 0 14px rgba(255,138,122,.5),inset 0 0 14px rgba(255,138,122,.25);transition:box-shadow .2s,background .2s}
-.banada .get:hover{background:rgba(255,138,122,.1);box-shadow:0 0 24px rgba(255,138,122,.75),inset 0 0 18px rgba(255,138,122,.35)}
-.plex .req{margin:0;max-width:none;padding:18px 22px;border-radius:18px;color:#b9b9c6;
-  border:1px solid transparent;background:linear-gradient(#0b0b0f,#0b0b0f) padding-box,var(--grad) border-box}
+/* numbered steps (Banada and Plex) */
+.body>p{max-width:38rem;margin-bottom:1em}
+ol.steps{list-style:none;padding:0;margin:30px 0;counter-reset:s;border-top:1px solid var(--line)}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:"0" counter(s);font:500 .9rem var(--mono);letter-spacing:.2em;color:var(--cyan);padding-top:2px;text-shadow:0 0 10px rgba(127,240,255,.5)}
+ol.steps b{display:block;color:var(--warm);font-weight:700}
+ol.steps span{color:var(--muted)}
+a.l{color:var(--cyan);border-bottom:1px solid rgba(127,240,255,.5);transition:border-color .2s,text-shadow .2s}
+a.l:hover{border-bottom-color:var(--cyan);text-shadow:0 0 10px rgba(127,240,255,.7)}
+.get{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border:2px solid var(--coral);color:var(--coral);
+  font:500 .9rem var(--mono);letter-spacing:.25em;text-transform:uppercase;
+  box-shadow:0 0 14px rgba(255,138,122,.6),inset 0 0 14px rgba(255,138,122,.3);transition:box-shadow .2s,color .2s,background .2s}
+.get:hover,.get:focus-visible{background:rgba(255,138,122,.1);color:#ffd2cb;outline:none;box-shadow:0 0 26px rgba(255,138,122,.8),inset 0 0 18px rgba(255,138,122,.4)}
+.note{display:flex;gap:16px;align-items:baseline;padding:18px 22px;border:1px solid rgba(127,240,255,.4);
+  box-shadow:0 0 14px rgba(127,240,255,.15),inset 0 0 14px rgba(127,240,255,.08)}
+.note .tag{border-color:var(--amber);color:var(--amber);box-shadow:0 0 8px rgba(255,179,107,.35),inset 0 0 6px rgba(255,179,107,.15)}
 
-/* footer */
-footer .wrap{display:flex;justify-content:space-between;gap:20px;padding-block:30px 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-footer a{transition:color .2s}
-footer a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;padding-block:30px 44px;font:400 .78rem var(--mono);letter-spacing:.12em;color:var(--muted)}
+footer a{color:var(--cyan)}
+footer a:hover{text-shadow:0 0 10px rgba(127,240,255,.7)}
 
-/* scroll reveal (only when JS is running) */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-
+@media (max-width:860px){
+  nav a i{display:none}
+  nav a{padding:8px 6px;letter-spacing:.1em}
+}
 @media (max-width:760px){
-  .sec{grid-template-columns:1fr;gap:26px;padding:52px 0}
+  header.top .wrap{height:auto;padding-block:12px;flex-direction:column;align-items:flex-start;gap:6px}
+  nav{flex-wrap:wrap;margin-left:-6px}
+  html{scroll-padding-top:110px}
+  .hero{grid-template-columns:1fr;padding:40px 0 48px;gap:24px}
+  .hero .art{order:-1;max-width:210px}
+  .sec{grid-template-columns:1fr;gap:20px;padding:48px 0}
   .sec>header{position:static}
-  .r{grid-template-columns:minmax(0,1fr) auto}
-  .r span{grid-column:1}
-  .r::after{grid-column:2}
-  .plex ol{grid-template-columns:1fr}
-  .plex li{display:grid;grid-template-columns:70px 1fr;align-items:start}
-  .plex li::before{margin:0;font-size:2.4rem}
-  nav a{padding:6px 12px}
-  .tick span{font-size:1.15rem}
+  .r{grid-template-columns:22px minmax(0,1fr) 46px}
+  .r span{grid-column:2}
+  .r.p::after{grid-row:1;grid-column:3}
+  .note{flex-direction:column;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -172,205 +136,150 @@ footer a:hover{color:var(--accent)}
 
 <div id="bar" aria-hidden="true"></div>
 
-<nav aria-label="Sections">
-  <div>
-    <a href="#content">Content</a><a href="#tools">Tools</a><a href="#games">Games</a><a href="#banada">Banada</a><a href="#plex">Plex</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo flicker" href="#top">Thomas</a>
+    <nav aria-label="Sections">
+      <a href="#content"><i>01</i>Content</a><a href="#tools"><i>02</i>Tools</a><a href="#games"><i>03</i>Games</a><a href="#banada"><i>04</i>Banada</a><a href="#plex"><i>05</i>Plex</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main>
+<main class="wrap">
   <section class="hero" id="top">
-    <canvas id="f" aria-hidden="true"></canvas>
-    <div class="wrap">
+    <div>
+      <p class="eyebrow">Content &middot; Tools &middot; Games &middot; Banada &middot; Plex</p>
       <h1 aria-label="Thomas Graham"><span>Thomas</span><span>Graham</span></h1>
+      <p class="lead">Links I keep coming back to, the apps I make, and my own Plex library. Come on in.</p>
       <div class="contact">
-        <a href="#">removed</a>
-        <a href="mailto:thomas.graham18@outlook.com">thomas.graham18@outlook.com</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>removed</a>
+        <a href="mailto:thomas.graham18@outlook.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>thomas.graham18@outlook.com</a>
       </div>
+    </div>
+    <div class="art">
+      <!-- A neon line drawing of a night horizon: cyan peaks, violet ground, stars. -->
+      <svg viewBox="0 0 320 230" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g stroke="#7ff0ff" stroke-width="2.2">
+          <path d="M18 190 L92 92 L130 140 L178 66 L246 156 L268 130 L302 190"/>
+          <path d="M162 88 L178 66 L194 88 L184 82 L178 90 L170 82 Z" opacity=".7"/>
+          <path d="M80 108 L92 92 L104 108" opacity=".6"/>
+          <path d="M60 190 L100 150 M150 190 L200 120 M220 190 L250 160" opacity=".35"/>
+        </g>
+        <circle cx="250" cy="52" r="14" stroke="#b49cff" stroke-width="1.8" opacity=".85"/>
+        <path d="M8 191 H312" stroke="#b49cff" stroke-width="2"/>
+        <path d="M40 206 H120M170 206 H280" stroke="#b49cff" stroke-width="1.4" opacity=".5"/>
+        <path d="M58 218 H96M200 218 H250" stroke="#b49cff" stroke-width="1.2" opacity=".3"/>
+        <g fill="#7ff0ff" stroke="none" opacity=".8"><circle cx="40" cy="40" r="1.6"/><circle cx="130" cy="30" r="1.4"/><circle cx="296" cy="84" r="1.2"/><circle cx="22" cy="104" r="1.2"/><circle cx="214" cy="16" r="1"/><circle cx="300" cy="22" r="1.3"/><circle cx="76" cy="62" r="1"/></g>
+      </svg>
     </div>
   </section>
 
-  <div class="tick" aria-hidden="true">
+  <section class="sec" id="content">
+    <header><p class="eyebrow">01 &middot; Content</p><h2>Content</h2><p class="count" data-count>6 links</p></header>
     <div>
-      <span>Content<i>✦</i>Tools<i>✦</i>Games<i>✦</i>Plex<i>✦</i>Content<i>✦</i>Tools<i>✦</i>Games<i>✦</i>Plex<i>✦</i>Content<i>✦</i>Tools<i>✦</i>Games<i>✦</i>Plex<i>✦</i></span>
-      <span>Content<i>✦</i>Tools<i>✦</i>Games<i>✦</i>Plex<i>✦</i>Content<i>✦</i>Tools<i>✦</i>Games<i>✦</i>Plex<i>✦</i>Content<i>✦</i>Tools<i>✦</i>Games<i>✦</i>Plex<i>✦</i></span>
-    </div>
-  </div>
+      <p class="intro">Useful stuff: resources, tools and services I keep coming back to. <span class="tag">Fav</span> marks my favourites.</p>
+      <div class="list">
 
-  <div class="wrap">
-
-    <section class="sec" id="content">
-      <header><h2>Content</h2><p data-count>6 links</p></header>
-      <div>
-        <p class="intro">Useful stuff: resources, tools and services I keep coming back to. <i>Purple dots</i> are my favourites.</p>
         <a class="r p" href="https://fmhy.net" target="_blank" rel="noopener"><b>Free Media Heck Yeah</b><span>Ultimate guide to piracy</span></a>
-        <a class="r" href="https://www.reddit.com/r/Piracy/wiki/megathread/" target="_blank" rel="noopener"><b>r/Piracy Megathread</b><span></span></a>
+        <a class="r" href="https://www.reddit.com/r/Piracy/wiki/megathread/" target="_blank" rel="noopener"><b>r/Piracy Megathread</b></a>
         <a class="r" href="https://dabmusic.xyz/" target="_blank" rel="noopener"><b>DAB Music</b><span>Lossless music direct download and stream</span></a>
         <a class="r" href="https://streamed.pk/" target="_blank" rel="noopener"><b>Streamed</b><span>Premium sports streams</span></a>
         <a class="r" href="https://a.111477.xyz/" target="_blank" rel="noopener"><b>a111147</b><span>TV &amp; movies direct download</span></a>
         <a class="r" href="https://ext.to/" target="_blank" rel="noopener"><b>EXT</b><span>TV &amp; movies download aggregator</span></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="sec" id="tools">
-      <header><h2>Tools</h2><p data-count>14 links</p></header>
-      <div>
-        <a class="r p" href="https://github.com/ChrisTitusTech/winutil" target="_blank" rel="noopener"><b>Chris Titus Tech WinUtil</b><span></span></a>
-        <a class="r" href="https://github.com/Blur009/Blur-AutoClicker" target="_blank" rel="noopener"><b>Blur AutoClicker</b><span></span></a>
-        <a class="r" href="https://github.com/File-New-Project/EarTrumpet" target="_blank" rel="noopener"><b>EarTrumpet</b><span></span></a>
-        <a class="r" href="https://github.com/Rem0o/FanControl.Releases" target="_blank" rel="noopener"><b>FanControl</b><span></span></a>
-        <a class="r" href="https://github.com/res2k/HDRTray" target="_blank" rel="noopener"><b>HDRTray</b><span></span></a>
-        <a class="r" href="https://github.com/JonasNilson/idle_master_extended" target="_blank" rel="noopener"><b>Idle Master Extended</b><span></span></a>
+  <section class="sec" id="tools">
+    <header><p class="eyebrow">02 &middot; Tools</p><h2>Tools</h2><p class="count" data-count>14 links</p></header>
+    <div class="list">
+
+        <a class="r p" href="https://github.com/ChrisTitusTech/winutil" target="_blank" rel="noopener"><b>Chris Titus Tech WinUtil</b></a>
+        <a class="r" href="https://github.com/Blur009/Blur-AutoClicker" target="_blank" rel="noopener"><b>Blur AutoClicker</b></a>
+        <a class="r" href="https://github.com/File-New-Project/EarTrumpet" target="_blank" rel="noopener"><b>EarTrumpet</b></a>
+        <a class="r" href="https://github.com/Rem0o/FanControl.Releases" target="_blank" rel="noopener"><b>FanControl</b></a>
+        <a class="r" href="https://github.com/res2k/HDRTray" target="_blank" rel="noopener"><b>HDRTray</b></a>
+        <a class="r" href="https://github.com/JonasNilson/idle_master_extended" target="_blank" rel="noopener"><b>Idle Master Extended</b></a>
         <a class="r" href="https://github.com/mtkennerly/ludusavi" target="_blank" rel="noopener"><b>Ludusavi</b><span>Game save backup</span></a>
-        <a class="r" href="https://mullvad.net/en" target="_blank" rel="noopener"><b>Mullvad VPN</b><span></span></a>
+        <a class="r" href="https://mullvad.net/en" target="_blank" rel="noopener"><b>Mullvad VPN</b></a>
         <a class="r p" href="https://github.com/massgravel/Microsoft-Activation-Scripts" target="_blank" rel="noopener"><b>Microsoft Activation Scripts</b><span>Activate Windows and Office for free</span></a>
         <a class="r" href="https://github.com/Soundux/Soundux" target="_blank" rel="noopener"><b>Soundux</b><span>Soundboard</span></a>
         <a class="r" href="https://github.com/gibbed/SteamAchievementManager" target="_blank" rel="noopener"><b>Steam Achievement Manager</b><span>Unlock any and all Steam achievements</span></a>
         <a class="r" href="https://vencord.dev/" target="_blank" rel="noopener"><b>Vencord</b><span>Custom Discord client with themes and plugins</span></a>
         <a class="r p" href="https://windhawk.net/" target="_blank" rel="noopener"><b>Windhawk</b><span>Windows customization</span></a>
         <a class="r" href="https://diskanalyzer.com/download" target="_blank" rel="noopener"><b>WizTree</b><span>Disk analyzer</span></a>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="sec" id="games">
-      <header><h2>Games</h2><p data-count>11 links</p></header>
-      <div>
+  <section class="sec" id="games">
+    <header><p class="eyebrow">03 &middot; Games</p><h2>Games</h2><p class="count" data-count>11 links</p></header>
+    <div class="list">
+
         <a class="r p" href="https://cs.rin.ru/" target="_blank" rel="noopener"><b>CS.RIN.RU</b><span>Gaming torrents and cracks</span></a>
         <a class="r" href="https://github.com/FroggMaster/CreamInstaller" target="_blank" rel="noopener"><b>CreamInstaller</b><span>Unlock Steam DLC for free</span></a>
         <a class="r" href="https://kemono.cr/posts?tag=assetto+corsa" target="_blank" rel="noopener"><b>Assetto Corsa Paid Mods</b><span>Paid mods for free</span></a>
         <a class="r" href="https://github.com/Nuclearistt/TEKLauncher" target="_blank" rel="noopener"><b>TEK Launcher</b><span>ARK SA &amp; SE launcher, download &amp; crack</span></a>
         <a class="r" href="https://www.nexusmods.com/borderlands2/mods/50" target="_blank" rel="noopener"><b>Borderlands 2 Unofficial Community Patch</b><span>Borderlands 2</span></a>
-        <a class="r" href="https://github.com/ZakisM/bl3_save_edit" target="_blank" rel="noopener"><b>BL3 Save Editor</b><span></span></a>
+        <a class="r" href="https://github.com/ZakisM/bl3_save_edit" target="_blank" rel="noopener"><b>BL3 Save Editor</b></a>
         <a class="r" href="https://www.allkeyshop.com/blog/" target="_blank" rel="noopener"><b>AllKeyShop</b><span>Game key shop aggregator</span></a>
         <a class="r" href="https://playnite.link/" target="_blank" rel="noopener"><b>Playnite</b><span>Game launcher</span></a>
         <a class="r" href="https://steamcommunity.com/workshop/filedetails/?id=3072542743" target="_blank" rel="noopener"><b>Terraria Mod List</b><span>Personal Terraria mod list</span></a>
         <a class="r" href="https://github.com/HamzaYslmn/Forza-Horizon-DualSense-Python" target="_blank" rel="noopener"><b>Forza Horizon DualSense Compat</b><span>PS5 Forza Horizon controller support</span></a>
-        <a class="r" href="https://github.com/rainmakerv3/BB_Launcher" target="_blank" rel="noopener"><b>Bloodborne on PC</b><span></span></a>
-      </div>
-    </section>
+        <a class="r" href="https://github.com/rainmakerv3/BB_Launcher" target="_blank" rel="noopener"><b>Bloodborne on PC</b></a>
+    </div>
+  </section>
 
-    <section class="sec plex banada" id="banada">
-      <header><h2>Banada</h2><p>Our mods &amp; packs</p></header>
-      <div>
-        <p>Banada is my app for our mods, packs and Minecraft. Install it once, and everything I set up is one click and stays up to date.</p>
+  <section class="sec" id="banada">
+    <header><p class="eyebrow">04 &middot; Banada</p><h2>Banada</h2><p class="count">Our mods &amp; packs</p></header>
+    <div class="body">
+      <p>Banada is my app for our mods, packs and Minecraft. Install it once, and everything I set up is one click and stays up to date.</p>
+      <ol class="steps">
+        <li><div><b>Download Banada</b><span>Grab it from the <a class="l" href="/banada/">download page</a>. Windows 10 and 11.</span></div></li>
+        <li><div><b>More info, then Run anyway</b><span>Windows warns about new apps. That's normal: click those two and it installs.</span></div></li>
+        <li><div><b>Pick your packs</b><span>Choose what you want and press the button. Updates come with one click.</span></div></li>
+      </ol>
+      <a class="get" href="/banada/">Get Banada &rarr;</a>
+    </div>
+  </section>
 
-        <ol>
-          <li><div><b>Download Banada</b><span>Grab it from the <a class="l" href="/banada/">download page</a>. Windows 10 and 11.</span></div></li>
-          <li><div><b>More info, then Run anyway</b><span>Windows warns about new apps. That's normal: click those two and it installs.</span></div></li>
-          <li><div><b>Pick your packs</b><span>Choose what you want and press the button. Updates come with one click.</span></div></li>
-        </ol>
-
-        <a class="get" href="/banada/">Get Banada &rarr;</a>
-      </div>
-    </section>
-
-    <section class="sec plex" id="plex">
-      <header><h2>Plex</h2><p>Personal library</p></header>
-      <div>
-        <p>I'm hosting my own Plex instance. Think of it as a personal Netflix that I run and add content to, and you can stream it from nearly any device with the Plex app: phone, desktop, smart TV, console and more.</p>
-        <p>Content is added in the highest quality available, and it's also available to download for offline use.</p>
-
-        <ol>
-          <li><div><b>Create a Plex account</b><span>Sign up for a free account at <a class="l" href="https://www.plex.tv/en-ca/sign-up/" target="_blank" rel="noopener">Plex</a>.</span></div></li>
-          <li><div><b>Send me your username or email</b><span>DM me your Plex username or email and mention Plex.</span></div></li>
-          <li><div><b>Start watching</b><span>I'll add you to the library and you'll have access to the available content.</span></div></li>
-        </ol>
-
-        <p class="req">Looking for something that isn't there? <a class="l" href="https://plexrequests.thomasg.ca" target="_blank" rel="noopener">Submit a request</a> and I'll approve it if it can be fulfilled.</p>
-      </div>
-    </section>
-
-  </div>
+  <section class="sec" id="plex">
+    <header><p class="eyebrow">05 &middot; Plex</p><h2>Plex</h2><p class="count">Personal library</p></header>
+    <div class="body">
+      <p>I'm hosting my own Plex instance. Think of it as a personal Netflix that I run and add content to, and you can stream it from nearly any device with the Plex app: phone, desktop, smart TV, console and more.</p>
+      <p>Content is added in the highest quality available, and it's also available to download for offline use.</p>
+      <ol class="steps">
+        <li><div><b>Create a Plex account</b><span>Sign up for a free account at <a class="l" href="https://www.plex.tv/en-ca/sign-up/" target="_blank" rel="noopener">Plex</a>.</span></div></li>
+        <li><div><b>Send me your username or email</b><span>DM me your Plex username or email and mention Plex.</span></div></li>
+        <li><div><b>Start watching</b><span>I'll add you to the library and you'll have access to the available content.</span></div></li>
+      </ol>
+      <p class="note"><span class="tag">Requests</span><span>Looking for something that isn't there? <a class="l" href="https://plexrequests.thomasg.ca" target="_blank" rel="noopener">Submit a request</a> and I'll approve it if it can be fulfilled.</span></p>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>Thomas Graham</span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap"><span>Thomas Graham</span><a href="#top">Back to top &uarr;</a></div>
 </footer>
 
 <script>
 (function(){
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
-  /* ---- hero dot field ---- */
-  var c=document.getElementById('f'),x=c.getContext('2d'),h=document.getElementById('top');
-  var D=Math.min(window.devicePixelRatio||1,2),S=26,W,H,px=-999,py=-999,tx=-999,ty=-999,t0=performance.now();
-  var rip=[],live=true,raf=0;
-  function size(){W=h.clientWidth;H=h.clientHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0);if(still)draw(t0+5000)}
-  function draw(now){
-    raf=0;
-    if(tx>-900){if(px<-900){px=tx;py=ty}px+=(tx-px)*.14;py+=(ty-py)*.14}else{px=py=-999}
-    var el=now-t0,sweep=(el/2200)*(W+400)-200,sweeping=el<2600,i,r;
-    for(i=rip.length;i--;)if(now-rip[i].t>1600)rip.splice(i,1);
-    x.clearRect(0,0,W,H);
-    x.fillStyle='rgba(255,255,255,.09)';
-    for(var gx=S/2;gx<W;gx+=S)for(var gy=S/2;gy<H;gy+=S)x.fillRect(gx-1,gy-1,2,2);
-    for(gx=S/2;gx<W;gx+=S){
-      for(gy=S/2;gy<H;gy+=S){
-        var dx=gx-px,dy=gy-py,near=Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/190);
-        var sw=sweeping?Math.max(0,1-Math.abs(gx-sweep)/140):0;
-        /* slow drifting waves so the field is alive without the pointer */
-        var w=(Math.sin(gx*.011+now*.0007)+Math.sin(gy*.017-now*.0009)+Math.sin((gx+gy)*.008+now*.0005))/3;
-        var a=near*near*1.1+sw*.7+Math.max(0,w-.3)*.75;
-        for(i=0;i<rip.length;i++){
-          r=rip[i];var age=now-r.t,d=Math.sqrt((gx-r.x)*(gx-r.x)+(gy-r.y)*(gy-r.y));
-          a+=Math.max(0,1-Math.abs(d-age*.55)/55)*(1-age/1600);
-        }
-        if(a>.03){
-          if(a>1)a=1;
-          var hue=255+65*Math.sin(gx*.0035+gy*.002+now*.0003);
-          x.fillStyle='hsla('+(hue|0)+',92%,76%,'+a.toFixed(3)+')';
-          x.beginPath();x.arc(gx,gy,1+a*2.1,0,6.283);x.fill();
-        }
-      }
-    }
-    if(!still&&live)raf=requestAnimationFrame(draw);
-  }
-  function kick(){if(!still&&live&&!raf)raf=requestAnimationFrame(draw)}
-  addEventListener('resize',size);
-  h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top});
-  h.addEventListener('pointerleave',function(){tx=ty=-999});
-  h.addEventListener('pointerdown',function(e){var r=h.getBoundingClientRect();rip.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});if(rip.length>6)rip.shift()});
-  size();kick();
-
-  /* ---- link counts stay in sync with the lists ---- */
+  /* link counts stay in sync with the lists */
   $('[data-count]').forEach(function(p){var n=$('.r',p.closest('.sec')).length;p.textContent=n+(n===1?' link':' links')});
 
-  /* ---- row spotlight follows the pointer ---- */
-  $('.r').forEach(function(a){a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px')})});
-
-  /* ---- scroll progress ---- */
+  /* scroll progress */
   var bar=document.getElementById('bar'),de=document.documentElement;
   function prog(){var m=de.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}
   addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
 
   if(!('IntersectionObserver' in window))return;
 
-  /* pause the canvas when the hero is off screen */
-  new IntersectionObserver(function(es){live=es[0].isIntersecting;kick()}).observe(h);
-
-  /* ---- active nav link ---- */
+  /* active nav link */
   var links={};$('nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
-  var spy=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;
-    for(var k in links)links[k].classList.toggle('on',k===e.target.id);
-  })},{rootMargin:'-45% 0px -50% 0px'});
-  $('.sec').forEach(function(s){spy.observe(s)});
-  new IntersectionObserver(function(es){if(es[0].isIntersecting)for(var k in links)links[k].classList.remove('on')},{rootMargin:'-45% 0px -50% 0px'}).observe(h);
-
-  /* ---- staggered reveal ---- */
-  if(still)return;
-  var rv=$('.sec>header,.intro,.r,.plex p,.plex li');
-  var io=new IntersectionObserver(function(es){
-    var n=0;
-    es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var t=e.target,d=Math.min(n++,10)*45;
-      t.style.transitionDelay=d+'ms';t.classList.add('in');io.unobserve(t);
-      setTimeout(function(){t.style.transitionDelay='';t.classList.remove('rv','in')},d+750);
-    });
-  },{rootMargin:'0px 0px -6% 0px'});
-  rv.forEach(function(t){t.classList.add('rv');io.observe(t)});
+  function set(id){for(var k in links)links[k].classList.toggle('on',k===id)}
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
+  $('.sec,.hero').forEach(function(s){spy.observe(s)});
 })();
 </script>
 </body>
