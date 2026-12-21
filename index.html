@@ -126,6 +126,17 @@ main>.wrap{counter-reset:sec}
 .plex li span{color:var(--muted);font-size:.93rem;line-height:1.5;display:block}
 .plex a.l{color:var(--accent);background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 1px no-repeat;transition:background-size .3s var(--ease),color .2s}
 .plex a.l:hover{color:#fff;background-size:100% 100%;border-radius:3px}
+/* banada: the plex layout in Banada's neon igloo colours */
+.banada{--igloo:#7ff0ff;--door:#ff8a7a}
+.banada header p{color:var(--igloo)}
+.banada li::before{background:none;-webkit-text-fill-color:currentColor;color:var(--igloo);text-shadow:0 0 14px rgba(127,240,255,.55)}
+.banada li:hover{border-color:rgba(127,240,255,.45);box-shadow:0 18px 50px -20px rgba(127,240,255,.45)}
+.banada li::after{background:radial-gradient(rgba(127,240,255,.18),transparent 70%)}
+.banada a.l{color:var(--door);background-image:linear-gradient(var(--door),var(--door))}
+.banada a.l:hover{color:#070b1f}
+.banada .get{display:inline-block;margin-top:4px;padding:14px 26px;border:2px solid var(--door);color:var(--door);font-weight:500;letter-spacing:.02em;
+  box-shadow:0 0 14px rgba(255,138,122,.5),inset 0 0 14px rgba(255,138,122,.25);transition:box-shadow .2s,background .2s}
+.banada .get:hover{background:rgba(255,138,122,.1);box-shadow:0 0 24px rgba(255,138,122,.75),inset 0 0 18px rgba(255,138,122,.35)}
 .plex .req{margin:0;max-width:none;padding:18px 22px;border-radius:18px;color:#b9b9c6;
   border:1px solid transparent;background:linear-gradient(#0b0b0f,#0b0b0f) padding-box,var(--grad) border-box}
 
@@ -163,7 +174,7 @@ footer a:hover{color:var(--accent)}
 
 <nav aria-label="Sections">
   <div>
-    <a href="#content">Content</a><a href="#tools">Tools</a><a href="#games">Games</a><a href="#plex">Plex</a>
+    <a href="#content">Content</a><a href="#tools">Tools</a><a href="#games">Games</a><a href="#banada">Banada</a><a href="#plex">Plex</a>
   </div>
 </nav>
 
@@ -235,6 +246,21 @@ footer a:hover{color:var(--accent)}
         <a class="r" href="https://steamcommunity.com/workshop/filedetails/?id=3072542743" target="_blank" rel="noopener"><b>Terraria Mod List</b><span>Personal Terraria mod list</span></a>
         <a class="r" href="https://github.com/HamzaYslmn/Forza-Horizon-DualSense-Python" target="_blank" rel="noopener"><b>Forza Horizon DualSense Compat</b><span>PS5 Forza Horizon controller support</span></a>
         <a class="r" href="https://github.com/rainmakerv3/BB_Launcher" target="_blank" rel="noopener"><b>Bloodborne on PC</b><span></span></a>
+      </div>
+    </section>
+
+    <section class="sec plex banada" id="banada">
+      <header><h2>Banada</h2><p>Our mods &amp; packs</p></header>
+      <div>
+        <p>Banada is my app for our mods, packs and Minecraft. Install it once, and everything I set up is one click and stays up to date.</p>
+
+        <ol>
+          <li><div><b>Download Banada</b><span>Grab it from the <a class="l" href="/banada/">download page</a>. Windows 10 and 11.</span></div></li>
+          <li><div><b>More info, then Run anyway</b><span>Windows warns about new apps. That's normal: click those two and it installs.</span></div></li>
+          <li><div><b>Pick your packs</b><span>Choose what you want and press the button. Updates come with one click.</span></div></li>
+        </ol>
+
+        <a class="get" href="/banada/">Get Banada &rarr;</a>
       </div>
     </section>
 

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Get Banada</title>
+<meta name="description" content="Thomas's app for our mods, packs and Minecraft. One download, then one click for everything." />
+<meta property="og:title" content="Get Banada" />
+<meta property="og:description" content="Thomas's app for our mods, packs and Minecraft. One download, then one click for everything." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://thomasg.ca/banada/" />
+<meta name="theme-color" content="#070b1f" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Yellowtail&display=swap" rel="stylesheet" />
+<style>
+/* Banada's "Line Igloo" look: neon outlines on a dark navy night,
+   coral only for the one thing to click. */
+:root{
+  --ground:#070b1f; --cyan:#7ff0ff; --coral:#ff8a7a; --coral-glow:#ff6a5c;
+  --mint:#5ef2c2; --amber:#ffb36b; --violet:#b49cff;
+  --text:#dfe8ff; --warm:#fff3e0; --muted:#8a96c8; --line:rgba(138,150,200,.25);
+  --mono:"DM Mono",ui-monospace,Consolas,monospace;
+  --sans:"DM Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground)}
+body{background:var(--ground);color:var(--text);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 28px}
+
+.eyebrow{font:500 .78rem var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cyan)}
+h1,h2{font-family:"Yellowtail",cursive;font-weight:400;color:var(--warm);text-shadow:0 0 16px var(--coral-glow)}
+
+/* top */
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+header.top a{font:500 .78rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+header.top a:hover,header.top a:focus-visible{color:var(--cyan)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:56px 0 64px}
+.hero h1{font-size:clamp(3.6rem,9vw,5.4rem);line-height:1;margin:10px 0 14px}
+.hero p.lead{font-size:1.12rem;max-width:30rem;margin-bottom:34px}
+.igloo{width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(127,240,255,.45))}
+
+.get{display:inline-flex;align-items:center;gap:14px;padding:20px 34px;border:2px solid var(--coral);color:var(--coral);
+  font:500 1.05rem var(--mono);letter-spacing:.25em;text-transform:uppercase;text-decoration:none;
+  box-shadow:0 0 14px rgba(255,138,122,.6),inset 0 0 14px rgba(255,138,122,.3);transition:box-shadow .2s,color .2s,background .2s}
+.get:hover,.get:focus-visible{background:rgba(255,138,122,.1);color:#ffd2cb;outline:none;
+  box-shadow:0 0 26px rgba(255,138,122,.8),inset 0 0 18px rgba(255,138,122,.4)}
+.get svg{width:20px;height:20px}
+.small{margin-top:14px;font:400 .8rem var(--mono);letter-spacing:.06em;color:var(--muted)}
+
+/* sections */
+section.part{padding:56px 0;border-top:1px solid var(--line)}
+section.part h2{font-size:2.8rem;line-height:1.1;margin:8px 0 18px}
+section.part>p{max-width:38rem;margin-bottom:28px}
+
+/* the Windows warning, drawn */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+figure{border:1px solid rgba(127,240,255,.4);padding:16px;box-shadow:0 0 14px rgba(127,240,255,.15),inset 0 0 14px rgba(127,240,255,.08)}
+figcaption{display:flex;gap:12px;align-items:baseline;margin-bottom:12px;font:500 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+figcaption b{color:var(--warm);font-family:var(--sans);font-weight:700;letter-spacing:0;text-transform:none;font-size:1rem}
+/* A plain drawing of the box Windows shows, not a screenshot. */
+.ss{position:relative;background:#0b5cad;color:#fff;font:400 .82rem/1.45 "Segoe UI",var(--sans);padding:22px 20px 16px;min-height:220px;display:flex;flex-direction:column}
+.ss .t{font-size:1.35rem;font-weight:300;line-height:1.2;margin-bottom:12px}
+.ss .m{opacity:.95}
+.ss .more{margin-top:8px;text-decoration:underline;display:inline-block;width:max-content}
+.ss .info{margin-top:10px;font-size:.78rem;opacity:.95}
+.ss .btns{margin-top:auto;padding-top:14px;display:flex;justify-content:flex-end;gap:8px}
+.ss .btns span{border:1px solid rgba(255,255,255,.7);padding:5px 16px;font-size:.78rem}
+.ring{outline:3px solid var(--coral);outline-offset:4px;box-shadow:0 0 0 7px rgba(255,138,122,.25),0 0 22px 6px rgba(255,106,92,.75);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,138,122,.12),0 0 12px 2px rgba(255,106,92,.45)}}
+
+/* steps after */
+ol.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:10px;padding:18px 0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:"0" counter(s);font:500 .9rem var(--mono);letter-spacing:.2em;color:var(--cyan);padding-top:3px}
+ol.steps b{display:block;color:var(--warm);font-weight:700}
+ol.steps span{color:var(--muted)}
+
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;color:var(--warm);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:22px;font-family:var(--mono);color:var(--cyan)}
+details[open] summary::before{content:"\2013"}
+details p{margin:10px 0 0 22px;color:var(--muted);max-width:40rem}
+details code{font-family:var(--mono);color:var(--text)}
+
+footer{padding:36px 0 48px;border-top:1px solid var(--line);font:400 .78rem var(--mono);letter-spacing:.12em;color:var(--muted)}
+footer a{color:var(--cyan);text-decoration:none}
+
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .hero .art{order:-1;max-width:300px}
+  .shots{grid-template-columns:1fr}
+  .get{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a href="/">&larr; thomasg.ca</a>
+    <a href="#help">Help</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Windows &middot; Free &middot; From Thomas</p>
+        <h1>Come on in</h1>
+        <p class="lead">Banada is my app for our mods, packs and Minecraft. Download it once, and from then on everything is one click and stays up to date.</p>
+        <a class="get" href="https://banadaapp.thomasg.ca/download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13M6 10l6 6 6-6M4 20h16"/></svg>
+          Download Banada
+        </a>
+        <p class="small">For Windows 10 and 11. Next, Windows will show a blue box: here's what to click.</p>
+      </div>
+      <div class="art">
+        <!-- The Banada igloo as neon lines: cyan dome and bricks, violet ground, coral door. -->
+        <svg class="igloo" viewBox="0 0 320 230" fill="none" stroke-linecap="round" aria-hidden="true">
+          <g stroke="#7ff0ff" stroke-width="2.2">
+            <path d="M40 190 A120 120 0 0 1 280 190"/>
+            <path d="M64 150 Q160 128 256 150" opacity=".75"/>
+            <path d="M92 112 Q160 96 228 112" opacity=".75"/>
+            <path d="M126 84 Q160 76 194 84" opacity=".75"/>
+            <path d="M110 150 L104 190M160 138 L160 150M208 150 L214 190M128 112 L122 140M192 112 L198 140M150 84 L146 104M176 84 L180 104M85 190 L88 168M235 190 L232 168" opacity=".6"/>
+          </g>
+          <path d="M132 190 V164 A28 28 0 0 1 188 164 V190" stroke="#ff8a7a" stroke-width="2.6" style="filter:drop-shadow(0 0 6px #ff6a5c)"/>
+          <path d="M16 191 H304" stroke="#b49cff" stroke-width="2"/>
+          <path d="M40 206 H120M170 206 H280" stroke="#b49cff" stroke-width="1.4" opacity=".5"/>
+          <g fill="#7ff0ff" stroke="none" opacity=".8"><circle cx="40" cy="40" r="1.6"/><circle cx="268" cy="30" r="1.4"/><circle cx="296" cy="84" r="1.2"/><circle cx="22" cy="104" r="1.2"/><circle cx="214" cy="16" r="1"/></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="part" id="warning">
+      <p class="eyebrow">Step 2 &middot; The blue box</p>
+      <h2>Windows will be careful</h2>
+      <p>Banada is new and made by me, not a big company, so Windows doesn't know it yet and warns you the first time. That's normal. Click these two things and it installs.</p>
+      <div class="shots">
+        <figure>
+          <figcaption>01 <b>Click &ldquo;More info&rdquo;</b></figcaption>
+          <div class="ss" role="img" aria-label="Drawing of the blue Windows warning, with the More info link circled">
+            <div class="t">Windows protected your PC</div>
+            <div class="m">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</div>
+            <span class="more ring">More info</span>
+            <div class="btns"><span>Don't run</span></div>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>02 <b>Click &ldquo;Run anyway&rdquo;</b></figcaption>
+          <div class="ss" role="img" aria-label="Drawing of the same box after More info, with the Run anyway button circled">
+            <div class="t">Windows protected your PC</div>
+            <div class="m">Microsoft Defender SmartScreen prevented an unrecognized app from starting.</div>
+            <div class="info">App: banada-…-setup.exe<br />Publisher: Unknown publisher</div>
+            <div class="btns"><span class="ring">Run anyway</span><span>Don't run</span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="part">
+      <p class="eyebrow">Step 3 &middot; You're in</p>
+      <h2>Then it's one click</h2>
+      <ol class="steps">
+        <li><div><b>Click Install</b><span>The setup puts Banada in your apps, no admin password needed. It opens by itself when it's done.</span></div></li>
+        <li><div><b>Pick what you want</b><span>Mods, downloads and our Minecraft pack are all in there. Choose one and press the button.</span></div></li>
+        <li><div><b>That's it</b><span>When I update a pack, Banada tells you and updates it with one click. Stuck? Press &ldquo;Send to Thomas&rdquo; in Settings.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="part" id="help">
+      <p class="eyebrow">Questions</p>
+      <h2>Just in case</h2>
+      <details>
+        <summary>Is this safe?</summary>
+        <p>Yes. I made it and I use it. The warning only means the app isn't signed with a paid certificate yet. Everything Banada downloads is checked against my signature before it's used.</p>
+      </details>
+      <details>
+        <summary>The button didn't download anything</summary>
+        <p>The file comes from my home PC, so it's probably asleep or restarting. Try again in a bit, or message me on Discord.</p>
+      </details>
+      <details>
+        <summary>My antivirus or browser blocked it</summary>
+        <p>Some browsers say the file &ldquo;isn't commonly downloaded&rdquo;. Choose Keep (in Edge: the &hellip; menu, then Keep). If your antivirus removes it, message me and I'll help.</p>
+      </details>
+      <details>
+        <summary>Do I need a Mac version?</summary>
+        <p>Banada is Windows only for now.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>Banada &middot; made by Thomas &middot; <a href="/">thomasg.ca</a></footer>
+</div>
+
+</body>
+</html>
