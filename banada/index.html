@@ -43,16 +43,17 @@ header.top a{font:500 .78rem var(--mono);letter-spacing:.18em;text-transform:upp
 header.top a:hover,header.top a:focus-visible{color:var(--cyan)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:56px 0 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center;padding:52px 0 48px}
 .hero h1{font-size:clamp(3.6rem,9vw,5.4rem);line-height:1;margin:10px 0 14px}
 .hero p.lead{font-size:1.12rem;max-width:30rem;margin-bottom:34px}
-.igloo{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.walrus{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
+.village{display:block;width:min(1160px,calc(100vw - 32px));height:auto;margin:0 0 72px;position:relative;left:50%;transform:translateX(-50%);
+  border:1px solid rgba(127,240,255,.45);border-radius:14px;box-shadow:0 0 34px rgba(127,240,255,.22)}
 
-.get{display:inline-flex;align-items:center;gap:14px;padding:20px 34px;border:2px solid var(--coral);color:var(--coral);
+.get{display:inline-flex;align-items:center;gap:14px;padding:20px 34px;border:0;border-radius:12px;background:var(--coral);color:#070b1f;
   font:500 1.05rem var(--mono);letter-spacing:.25em;text-transform:uppercase;text-decoration:none;
-  box-shadow:0 0 14px rgba(255,138,122,.6),inset 0 0 14px rgba(255,138,122,.3);transition:box-shadow .2s,color .2s,background .2s}
-.get:hover,.get:focus-visible{background:rgba(255,138,122,.1);color:#ffd2cb;outline:none;
-  box-shadow:0 0 26px rgba(255,138,122,.8),inset 0 0 18px rgba(255,138,122,.4)}
+  box-shadow:0 0 22px rgba(255,138,122,.5);transition:box-shadow .2s,color .2s,background .2s}
+.get:hover,.get:focus-visible{background:#ff9c8e;box-shadow:0 0 32px rgba(255,138,122,.85)}
 .get svg{width:20px;height:20px}
 .small{margin-top:14px;font:400 .8rem var(--mono);letter-spacing:.06em;color:var(--muted)}
 
@@ -101,7 +102,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;padding-top:36px}
-  .hero .art{order:-1;max-width:300px}
+  .hero .walrus{order:-1;max-width:150px;margin:0}
   .shots{grid-template-columns:1fr}
   .get{width:100%;justify-content:center}
 }
@@ -119,19 +120,18 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
   <main>
     <section class="hero">
       <div>
-        <p class="eyebrow">Windows &middot; Free &middot; From Thomas</p>
+        <p class="eyebrow">Step 1 &middot; Download it</p>
         <h1>Come on in</h1>
-        <p class="lead">Banada is my app for our mods, packs and Minecraft. Download it once, and from then on everything is one click and stays up to date.</p>
+        <p class="lead">Banada is my app for our mods, packs, Minecraft and games. Download it once, and from then on everything is one click and stays up to date.</p>
         <a class="get" href="https://github.com/thomasgraham18/banada-app/releases/latest/download/banada-setup.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13M6 10l6 6 6-6M4 20h16"/></svg>
           Download Banada
         </a>
-        <p class="small">For Windows 10 and 11. Next, Windows will show a blue box: here's what to click.</p>
+        <p class="small">Free, for Windows 10 and 11.</p>
       </div>
-      <div class="art">
-        <img class="igloo" src="/img/banada/sleepy-bear.svg" alt="Sleepy Bear, the Banada logo" width="512" height="512" />
-      </div>
+      <img class="walrus" src="/img/banada/mr-walrus.png" alt="Mr. Walrus, Banada's icon" width="256" height="256" />
     </section>
+    <img class="village" src="/img/banada/home.webp" alt="Banada's Home: a snowy village at night, with an igloo and a buddy for every friend" width="1920" height="1080" />
 
     <section class="part" id="warning">
       <p class="eyebrow">Step 2 &middot; The blue box</p>
@@ -165,7 +165,7 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
       <ol class="steps">
         <li><div><b>Click Install</b><span>The setup puts Banada in your apps, no admin password needed. It opens by itself when it's done.</span></div></li>
         <li><div><b>Pick what you want</b><span>Mods, downloads and our Minecraft pack are all in there. Choose one and press the button.</span></div></li>
-        <li><div><b>That's it</b><span>When I update a pack, Banada tells you and updates it with one click. Stuck? Press &ldquo;Send to Thomas&rdquo; in Settings.</span></div></li>
+        <li><div><b>That's it</b><span>When I update a pack, Banada tells you and updates it with one click. Stuck? Press Help at the bottom left and I can come and fix it.</span></div></li>
       </ol>
     </section>
 
