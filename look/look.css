@@ -108,8 +108,9 @@ details p{padding:0 2rem 1.5rem 0}details b{color:var(--text)}
 footer{border-top:1px solid var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:6rem;color:var(--muted)}
 
-/* ---- Very wide screens: use the room ---- */
-@media (min-aspect-ratio:2/1) and (min-width:1800px){.wrap{width:min(100% - 2*var(--gut),108rem)}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.hero .blocks{height:min(80vh,50rem)}.shown{width:min(100%,78rem);margin-inline:auto}}
+/* ---- Big screens: everything grows with the window ---- */
+@media (min-width:2200px){html{font-size:clamp(22px,min(1vw,2.35vh),44px)}}
+@media (min-aspect-ratio:2/1) and (min-width:1800px){.wrap{width:min(100% - 2*var(--gut),108rem)}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.hero .blocks{height:min(78vh,50rem)}.shown{width:min(100%,140vh);margin-inline:auto}}
 /* ---- Narrow ---- */
 @media (max-width:1100px){.sec{grid-template-columns:11rem minmax(0,1fr);gap:1.5rem 2.6rem}.sec>header .blocks{height:9.5rem}.script{font-size:3rem}.list{gap:0 2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}.places a{padding:0 .7rem}.steps{gap:1.6rem 2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}}
 @media (max-width:860px){
