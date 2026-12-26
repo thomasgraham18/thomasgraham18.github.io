@@ -1,0 +1,29 @@
+/* "Come play", as approved: the words left, Mr. Walrus right. Nothing from any
+   other site. --u is one unit of the 1600 x 900 drawing. */
+@font-face{font-family:"DM Sans";font-weight:500;src:url(/play/DMSans-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:700;src:url(/play/DMSans-Bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Mono";font-weight:500;src:url(/play/DMMono-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Yellowtail;font-weight:400;src:url(/play/Yellowtail-Regular.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--u:min(.0625vw,.111vh)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html,body{background:#070b1f}
+body{color:#dfe8ff;font:500 max(16px,calc(22*var(--u)))/1.5 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{min-height:100vh;display:grid;grid-template-columns:minmax(0,540fr) minmax(0,850fr);align-items:center;gap:calc(90*var(--u));padding:calc(40*var(--u)) calc(60*var(--u)) calc(40*var(--u)) calc(80*var(--u));max-width:calc(1600*var(--u));margin:0 auto}
+.txt{display:flex;flex-direction:column;align-items:flex-start;gap:calc(26*var(--u))}
+h1{font:400 max(56px,calc(104*var(--u)))/1.05 Yellowtail,cursive;color:#fff3e0;text-shadow:0 0 6px #ff6a5c99,0 0 18px #ff6a5c,0 0 36px #ff6a5c80;white-space:nowrap;padding-right:.1em}
+.s{font-size:max(14px,calc(18*var(--u)));color:#b6c0ea}
+.s b{color:#dfe8ff;font-weight:700}
+.phone{color:#ffb36b}
+.missing{color:#ffb36b}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:max(52px,calc(64*var(--u)));padding:0 max(30px,calc(34*var(--u)));border-radius:15px;background:#ff8a7a;color:#070b1f;font:500 max(19px,calc(22*var(--u)))/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 0 #a94d4d,0 0 26px #ff6a5c80;margin-bottom:6px}
+.go:hover{filter:brightness(1.07)}
+.go:active{transform:translateY(6px);box-shadow:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pic{width:100%;height:auto;aspect-ratio:850/448;object-fit:cover;object-position:50% 30%;border:2px solid #7ff0ff;border-radius:calc(26*var(--u));box-shadow:0 0 40px #7ff0ff33}
+/* A narrow or upright screen: one column, the words first. */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  main{grid-template-columns:minmax(0,1fr);align-content:start;gap:28px;padding:28px 22px 40px;max-width:640px}
+  .txt{gap:18px}
+  .pic{border-radius:18px}
+}
